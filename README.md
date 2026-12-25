@@ -43,6 +43,13 @@ mvn clean package
 mvn org.codehaus.mojo:exec-maven-plugin:3.5.1:java -Dexec.mainClass=com.mycompany.jexporter.JExporter
 ```
 
+## Gorunum (tema)
+
+Programi yeniden baslatmadan once mevcut `config.properties` dosyasinda
+`theme=light` (macOS esintili), `theme=dark` (Windows 11 esintili)
+veya `theme=turkuaz` (marka paleti) secin. Eski ayarlarda bu alan yoksa
+light varsayilanidir. OCR/Excel renkleri ve konsolun durum renkleri degismez.
+
 ## OCR Dil Verileri
 
 Buyuk `*.traineddata` dosyalari Git repository'sine eklenmez. Turkce ve OSD modellerini indirmek icin:

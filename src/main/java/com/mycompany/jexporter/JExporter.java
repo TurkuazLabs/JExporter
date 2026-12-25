@@ -9,6 +9,7 @@
 package com.mycompany.jexporter;
 
 import com.jexporter.config.ConfigManager;
+import com.jexporter.config.UiTheme;
 import com.jexporter.logging.AppExceptionHandler;
 import com.jexporter.logging.AppLogger;
 import com.jexporter.ui.MainUI;
@@ -33,6 +34,7 @@ public class JExporter {
         ConfigManager.getInstance().createDefaultsIfMissing();
 
         SwingUtilities.invokeLater(() -> {
+            UiTheme.install(ConfigManager.getInstance().getDefaultTheme());
             SplashScreen splashScreen = new SplashScreen();
             splashScreen.showAndThen(() -> {
                 MainUI ui = new MainUI();

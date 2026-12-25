@@ -9,6 +9,7 @@
 package com.jexporter.ui;
 
 import com.jexporter.config.AppConstants;
+import com.jexporter.config.UiTheme;
 import com.jexporter.config.ConfigManager;
 import com.jexporter.core.ProcessingManager;
 import com.jexporter.logging.AppLogger;
@@ -111,7 +112,7 @@ public class MainUI extends JFrame {
 
     private void initComponents() {
         JPanel rootPanel = new JPanel(new BorderLayout(18, 18));
-        rootPanel.setBackground(AppConstants.COLOR_BACKGROUND);
+        rootPanel.setBackground(UiTheme.current().background());
         rootPanel.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
 
         rootPanel.add(createHeaderPanel(), BorderLayout.NORTH);
@@ -128,15 +129,15 @@ public class MainUI extends JFrame {
 
         JLabel title = new JLabel(AppConstants.APP_NAME);
         title.setFont(new Font("Segoe UI", Font.BOLD, 30));
-        title.setForeground(AppConstants.COLOR_PRIMARY_DARK);
+        title.setForeground(UiTheme.current().primary());
 
         JLabel subtitle = new JLabel("PDF metin katmani + Layout OCR + klasik OCR ile duzenli Excel/CSV cikti");
         subtitle.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        subtitle.setForeground(AppConstants.COLOR_TEXT_MUTED);
+        subtitle.setForeground(UiTheme.current().textMuted());
 
         JLabel version = new JLabel("v" + AppConstants.APP_VERSION);
         version.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        version.setForeground(AppConstants.COLOR_PRIMARY);
+        version.setForeground(UiTheme.current().primary());
 
         JPanel textPanel = new JPanel(new BorderLayout());
         textPanel.setOpaque(false);
@@ -183,7 +184,7 @@ public class MainUI extends JFrame {
 
         autoInfoLabel = new JLabel("Auto DPI dengeli secim yapar. Manuel DPI 1200 kadar aciktir.");
         autoInfoLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        autoInfoLabel.setForeground(AppConstants.COLOR_TEXT_MUTED);
+        autoInfoLabel.setForeground(UiTheme.current().textMuted());
         autoInfoLabel.setBorder(BorderFactory.createEmptyBorder(6, 0, 6, 0));
 
         JButton tessdataButton = createSecondaryButton("Tessdata Kontrol", IconFactory.Type.CHECK);
@@ -226,7 +227,7 @@ public class MainUI extends JFrame {
         consoleTextArea.setWrapStyleWord(true);
 
         JScrollPane scrollPane = new JScrollPane(consoleTextArea);
-        scrollPane.setBorder(BorderFactory.createLineBorder(AppConstants.COLOR_BORDER));
+        scrollPane.setBorder(BorderFactory.createLineBorder(UiTheme.current().border()));
         scrollPane.setPreferredSize(new Dimension(600, 510));
 
         card.add(sectionTitle, BorderLayout.NORTH);
@@ -249,7 +250,7 @@ public class MainUI extends JFrame {
 
         statusLabel = new JLabel("Hazir");
         statusLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        statusLabel.setForeground(AppConstants.COLOR_TEXT_MUTED);
+        statusLabel.setForeground(UiTheme.current().textMuted());
 
         panel.add(progressBar, BorderLayout.CENTER);
         panel.add(statusLabel, BorderLayout.EAST);
@@ -550,9 +551,9 @@ public class MainUI extends JFrame {
             actionButton.setForeground(Color.WHITE);
         } else {
             actionButton.setText("Islemi Baslat");
-            actionButton.setIcon(IconFactory.create(IconFactory.Type.PLAY, Color.WHITE));
-            actionButton.setBackground(AppConstants.COLOR_PRIMARY);
-            actionButton.setForeground(Color.WHITE);
+            actionButton.setIcon(IconFactory.create(IconFactory.Type.PLAY, UiTheme.current().onPrimary()));
+            actionButton.setBackground(UiTheme.current().primary());
+            actionButton.setForeground(UiTheme.current().onPrimary());
             actionButton.setEnabled(true);
         }
     }
@@ -594,7 +595,7 @@ public class MainUI extends JFrame {
         if (logoUrl == null) {
             JLabel fallback = new JLabel(AppConstants.APP_NAME);
             fallback.setFont(new Font("Segoe UI", Font.BOLD, 20));
-            fallback.setForeground(AppConstants.COLOR_PRIMARY_DARK);
+            fallback.setForeground(UiTheme.current().primary());
             return fallback;
         }
 
@@ -605,9 +606,9 @@ public class MainUI extends JFrame {
 
     private JPanel createCardPanel(java.awt.LayoutManager layout) {
         JPanel panel = new JPanel(layout);
-        panel.setBackground(AppConstants.COLOR_CARD);
+        panel.setBackground(UiTheme.current().surface());
         panel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(AppConstants.COLOR_BORDER),
+                BorderFactory.createLineBorder(UiTheme.current().border()),
                 BorderFactory.createEmptyBorder(16, 16, 16, 16)
         ));
         return panel;
@@ -616,15 +617,15 @@ public class MainUI extends JFrame {
     private JLabel createSectionTitle(String text) {
         JLabel label = new JLabel(text);
         label.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        label.setForeground(AppConstants.COLOR_PRIMARY_DARK);
+        label.setForeground(UiTheme.current().primary());
         return label;
     }
 
     private JButton createRunButton() {
-        JButton button = new JButton("Islemi Baslat", IconFactory.create(IconFactory.Type.PLAY, Color.WHITE));
-        button.setBackground(AppConstants.COLOR_PRIMARY);
-        button.setForeground(Color.WHITE);
-        button.setFocusPainted(false);
+        JButton button = new JButton("Islemi Baslat", IconFactory.create(IconFactory.Type.PLAY, UiTheme.current().onPrimary()));
+        button.setBackground(UiTheme.current().primary());
+        button.setForeground(UiTheme.current().onPrimary());
+        button.setFocusPainted(true);
         button.setFont(new Font("Segoe UI", Font.BOLD, 15));
         button.setHorizontalAlignment(SwingConstants.CENTER);
         button.setIconTextGap(10);
@@ -633,10 +634,10 @@ public class MainUI extends JFrame {
     }
 
     private JButton createSecondaryButton(String text, IconFactory.Type iconType) {
-        JButton button = new JButton(text, IconFactory.create(iconType, AppConstants.COLOR_PRIMARY_DARK));
-        button.setBackground(new Color(224, 235, 249));
-        button.setForeground(AppConstants.COLOR_PRIMARY_DARK);
-        button.setFocusPainted(false);
+        JButton button = new JButton(text, IconFactory.create(iconType, UiTheme.current().primary()));
+        button.setBackground(UiTheme.current().surfaceMuted());
+        button.setForeground(UiTheme.current().primary());
+        button.setFocusPainted(true);
         button.setFont(new Font("Segoe UI", Font.BOLD, 13));
         button.setHorizontalAlignment(SwingConstants.CENTER);
         button.setIconTextGap(8);
@@ -646,18 +647,18 @@ public class MainUI extends JFrame {
 
     private void styleTextField(JTextField field) {
         field.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        field.setForeground(AppConstants.COLOR_TEXT);
-        field.setBackground(Color.WHITE);
+        field.setForeground(UiTheme.current().text());
+        field.setBackground(UiTheme.current().surface());
         field.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(AppConstants.COLOR_BORDER),
+                BorderFactory.createLineBorder(UiTheme.current().border()),
                 BorderFactory.createEmptyBorder(8, 9, 8, 9)
         ));
     }
 
     private void styleComboBox(JComboBox<?> comboBox) {
         comboBox.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        comboBox.setForeground(AppConstants.COLOR_TEXT);
-        comboBox.setBackground(Color.WHITE);
+        comboBox.setForeground(UiTheme.current().text());
+        comboBox.setBackground(UiTheme.current().surface());
     }
 
     private GridBagConstraints baseGbc() {
@@ -677,7 +678,7 @@ public class MainUI extends JFrame {
 
         JLabel fieldLabel = new JLabel(label);
         fieldLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        fieldLabel.setForeground(AppConstants.COLOR_TEXT);
+        fieldLabel.setForeground(UiTheme.current().text());
         form.add(fieldLabel, labelGbc);
 
         GridBagConstraints inputGbc = (GridBagConstraints) gbc.clone();

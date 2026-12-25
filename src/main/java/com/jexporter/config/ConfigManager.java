@@ -21,6 +21,7 @@ public class ConfigManager {
 
     private static final String CONFIG_FILE = "config.properties";
 
+    private static final String KEY_THEME = "theme";
     private static final String KEY_DPI = "dpi";
     private static final String KEY_LANGUAGE = "language";
     private static final String KEY_OUTPUT_FORMAT = "output_format";
@@ -51,6 +52,7 @@ public class ConfigManager {
         if (!config.exists()) {
             try (FileOutputStream output = new FileOutputStream(config)) {
                 Properties defaults = new Properties();
+                defaults.setProperty(KEY_THEME, "light");
                 defaults.setProperty(KEY_DPI, String.valueOf(AppConstants.DEFAULT_DPI));
                 defaults.setProperty(KEY_LANGUAGE, AppConstants.DEFAULT_LANGUAGE);
                 defaults.setProperty(KEY_OUTPUT_FORMAT, AppConstants.DEFAULT_OUTPUT_FORMAT);
@@ -90,6 +92,10 @@ public class ConfigManager {
         } catch (NumberFormatException ex) {
             return defaultValue;
         }
+    }
+
+    public String getDefaultTheme() {
+        return getString(KEY_THEME, "light");
     }
 
     public int getDefaultDpi() {
