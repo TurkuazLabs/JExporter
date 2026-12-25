@@ -9,6 +9,7 @@
 package com.jexporter.ui;
 
 import com.jexporter.config.AppConstants;
+import com.jexporter.config.UiTheme;
 import com.jexporter.config.ConfigManager;
 
 import javax.swing.BorderFactory;
@@ -37,26 +38,26 @@ public class SplashScreen extends JWindow {
 
     public SplashScreen() {
         JPanel rootPanel = new JPanel(new BorderLayout(0, 10));
-        rootPanel.setBackground(Color.WHITE);
-        rootPanel.setBorder(BorderFactory.createLineBorder(AppConstants.COLOR_BORDER));
+        rootPanel.setBackground(UiTheme.current().surface());
+        rootPanel.setBorder(BorderFactory.createLineBorder(UiTheme.current().border()));
 
         JLabel logoLabel = createLogoLabel();
         rootPanel.add(logoLabel, BorderLayout.CENTER);
 
         JPanel bottomPanel = new JPanel(new BorderLayout(0, 8));
-        bottomPanel.setBackground(Color.WHITE);
+        bottomPanel.setBackground(UiTheme.current().surface());
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(0, 28, 22, 28));
 
         statusLabel = new JLabel("Hazirlaniyor...", JLabel.CENTER);
         statusLabel.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-        statusLabel.setForeground(AppConstants.COLOR_PRIMARY_DARK);
+        statusLabel.setForeground(UiTheme.current().primary());
 
         progressBar = new JProgressBar(0, 100);
         progressBar.setPreferredSize(new Dimension(380, 10));
         progressBar.setValue(0);
         progressBar.setStringPainted(false);
-        progressBar.setForeground(AppConstants.COLOR_PRIMARY);
-        progressBar.setBackground(new Color(232, 240, 254));
+        progressBar.setForeground(UiTheme.current().primary());
+        progressBar.setBackground(UiTheme.current().surfaceMuted());
 
         bottomPanel.add(statusLabel, BorderLayout.NORTH);
         bottomPanel.add(progressBar, BorderLayout.SOUTH);
@@ -111,7 +112,7 @@ public class SplashScreen extends JWindow {
         if (logoUrl == null) {
             JLabel fallback = new JLabel(AppConstants.APP_NAME, JLabel.CENTER);
             fallback.setFont(new Font("Segoe UI", Font.BOLD, 34));
-            fallback.setForeground(AppConstants.COLOR_PRIMARY_DARK);
+            fallback.setForeground(UiTheme.current().primary());
             return fallback;
         }
 
