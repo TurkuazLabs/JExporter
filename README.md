@@ -14,8 +14,9 @@ JExporter, PDF dosyalarindan metin ve OCR verisi okuyup Excel veya CSV cikti ure
 ## Community ve Pro
 
 **Community Edition**
-- Bu public repoda bulunan TurkuazLabs kaynaklari Apache License 2.0 altindadir.
-- Kaynak kod Apache-2.0 kosullarina uygun olarak kullanilabilir, degistirilebilir ve dagitilabilir.
+- TurkuazLabs'in hak sahibi oldugu Community kaynak kodu MPL-2.0 altindadir; kapsam [LICENSING.md](LICENSING.md) dosyasindadir.
+- Onceki Apache-2.0 haklari korunur; eski lisans ve NOTICE `LICENSES/` altindadir.
+- Kaynak kod MPL-2.0 kosullarina uygun olarak kullanilabilir, degistirilebilir ve dagitilabilir.
 
 **Pro Edition**
 - Pro kaynak kodu bu public repoda bulunmaz.
